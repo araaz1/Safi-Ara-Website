@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Story — Safi-Ara Tex Sourcing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* Locked Font Pairing: Newsreader (serif headings/brand) + Instrument Sans (body/UI) */
+        body.safi-tab,
+        body.safi-tab p,
+        body.safi-tab li,
+        body.safi-tab span,
+        body.safi-tab div {
+            font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        body.safi-tab .brand-title,
+        body.safi-tab h1,
+        body.safi-tab h2,
+        body.safi-tab h3,
+        body.safi-tab h4 {
+            font-family: "Newsreader", Georgia, serif;
+        }
+        body.safi-tab .brand-tag,
+        body.safi-tab .kicker,
+        body.safi-tab .editorial-label,
+        body.safi-tab .role-line,
+        body.safi-tab .btn,
+        body.safi-tab .nav-menu a {
+            font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .about-top {
+            background: linear-gradient(180deg, #071121 0%, #0d1d36 100%);
+            color: #f8fafc;
+            padding: 64px 6% 52px;
+            border-bottom: 2px solid #eab308;
+        }
+        .about-top h1 {
+            font-weight: 600;
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            line-height: 1.12;
+            margin: 10px 0 14px;
+            max-width: 24ch;
+            color: #ffffff;
+        }
+        .about-top p {
+            color: #cbd5e1;
+            max-width: 62ch;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .editorial-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .editorial-row {
+            display: grid;
+            grid-template-columns: minmax(240px, 0.95fr) minmax(300px, 2.05fr);
+            gap: 28px;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+        }
+        .editorial-row:last-child {
+            border-bottom: none;
+        }
+
+        .editorial-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #92400e;
+        }
+        .main-section-title {
+            display: inline-block;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #071121;
+            background: linear-gradient(180deg, transparent 58%, rgba(245, 158, 11, 0.36) 58%);
+            border-left: 4px solid #d97706;
+            padding: 4px 12px;
+            margin: 10px 0 0;
+            line-height: 1.2;
+        }
+
+        .editorial-copy p {
+            margin: 0 0 14px;
+            color: #334155;
+            line-height: 1.7;
+        }
+        .editorial-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+        .leader-block {
+            max-width: 680px;
+            margin: 8px 0 36px;
+        }
+        .leader-frame {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0f172a;
+            border: 2px solid #d97706;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .leader-frame img {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            display: block;
+        }
+        .leader-caption h3 {
+            margin: 0 0 6px;
+            font-size: 1.45rem;
+            color: #071121;
+            font-weight: 700;
+        }
+        .leader-caption .role-line {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #92400e;
+            background: rgba(245, 158, 11, 0.16);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .leader-caption p {
+            margin: 0;
+            color: #334155;
+            line-height: 1.65;
+        }
+
+        .member-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .member-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-top: 1px solid rgba(15, 23, 42, 0.12);
+        }
+        .member-thumb {
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0f172a;
+            border: 1.5px solid rgba(217, 119, 6, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .member-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+        .member-info h4 {
+            margin: 0 0 4px;
+            font-size: 1.15rem;
+            color: #071121;
+            font-weight: 700;
+        }
+        .member-info .role-line {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 6px;
+        }
+        .member-info p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        .img-placeholder {
+            color: #94a3b8;
+            font-size: 0.78rem;
+            text-align: center;
+            padding: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .editorial-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .leader-frame {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body class="safi-tab">
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <img src="safiara.png" alt="Safi-Ara Logo" class="brand-logo" />
+            <div>
+                <span class="brand-title">Safi-Ara</span>
+                <span class="brand-tag">Sourcing &amp; Production</span>
+            </div>
+        </a>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">Our Story</a>
+            <a href="products.html">Products</a>
+            <a href="companies.html">Companies We Worked With</a>
+            <a href="developments.html">New Development</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="index.html#inquiryForm" class="nav-cta">Inquire</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-top">
+            <div class="editorial-wrap">
+                <div class="kicker">Our Story</div>
+                <h1>Connecting global buyers with responsible manufacturing in Bangladesh.</h1>
+                <p>
+                    Safi-Ara Tex Sourcing is a Bangladesh-based apparel buying and sourcing company—a sister concern of Sincere Group—supporting brands, retailers, and importers across Europe and North America.
+                </p>
+            </div>
+        </section>
+
+        <section class="ivory-band">
+            <div class="editorial-wrap">
+                <div class="editorial-row">
+                    <div class="editorial-label">
+                        01 • History
+                        <h2 class="main-section-title">How It Started</h2>
+                    </div>
+                    <div class="editorial-copy">
+                        <p>
+                            Safi-Ara Tex Sourcing was established in Dhaka as a sister concern of Sincere Group to give international fashion brands, retailers, wholesalers, and private-label businesses a dependable, transparent sourcing partner in Bangladesh. Backed by our in-house knit manufacturing unit, Sincere Composite Ltd., we bridge direct factory capability with structured merchandising.
+                        </p>
+                        <p>
+                            From trend intelligence, fabric and trim sourcing, and sample development through inline quality checks, compliance monitoring, and export logistics, we serve as an extension of each buyer's team across Europe and North America.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="editorial-row">
+                    <div class="editorial-label">
+                        02 • People
+                        <h2 class="main-section-title">Leadership &amp; Operations</h2>
+                    </div>
+                    <div class="editorial-copy">
+                        <div class="leader-block">
+                            <div class="leader-frame">
+                                <img
+                                    src="Leaderpic.jpg"
+                                    alt="Arzu — Managing Director, Safi-Ara Tex Sourcing"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                />
+                                <span class="img-placeholder" style="display:none;">Safi-Ara Tex Sourcing Leadership</span>
+                            </div>
+                            <div class="leader-caption">
+                                <h3>Arzu</h3>
+                                <div class="role-line">Managing Director — Safi-Ara Tex Sourcing</div>
+                                <p>
+                                    Leads Safi-Ara Tex Sourcing under Sincere Group, guiding buyer partnerships, commercial negotiation, vendor compliance, and end-to-end sourcing execution across European and North American markets.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="member-list">
+                            <div class="member-item">
+                                <div class="member-thumb">
+                                    <img
+                                        src="assets/team/member-1.jpg"
+                                        alt="Merchandising and Sourcing Department"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    />
+                                    <span class="img-placeholder" style="display:none;">Sourcing</span>
+                                </div>
+                                <div class="member-info">
+                                    <h4>Merchandising &amp; Sourcing Department</h4>
+                                    <div class="role-line">Vendor &amp; Supply Chain</div>
+                                    <p>Coordinates factory selection, costing, fabric and trim procurement, critical-path follow-up, and export documentation.</p>
+                                </div>
+                            </div>
+
+                            <div class="member-item">
+                                <div class="member-thumb">
+                                    <img
+                                        src="assets/team/member-2.jpg"
+                                        alt="Product Development and Sampling Department"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    />
+                                    <span class="img-placeholder" style="display:none;">Sampling</span>
+                                </div>
+                                <div class="member-info">
+                                    <h4>Product Development &amp; Sampling Department</h4>
+                                    <div class="role-line">Design &amp; Technical Fit</div>
+                                    <p>Supports seasonal trend research, mood boards, fabric recommendations, sample room execution, fit refinements, and value engineering.</p>
+                                </div>
+                            </div>
+
+                            <div class="member-item">
+                                <div class="member-thumb">
+                                    <img
+                                        src="assets/team/member-3.jpg"
+                                        alt="Quality Assurance and Compliance Department"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    />
+                                    <span class="img-placeholder" style="display:none;">QA &amp; QC</span>
+                                </div>
+                                <div class="member-info">
+                                    <h4>Quality Assurance &amp; Compliance Department</h4>
+                                    <div class="role-line">Inspection &amp; Standards</div>
+                                    <p>Oversees fabric and raw material checks, pre-production meetings, inline and mid-production audits, final random inspections, and factory compliance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editorial-row">
+                    <div class="editorial-label">
+                        03 • Production
+                        <h2 class="main-section-title">Factories &amp; Locations</h2>
+                    </div>
+                    <div class="editorial-copy">
+                        <p>
+                         Our primary manufacturing facility, Sincere Composite Ltd., is located at North Norshingpur, Kashipur, Fatullah, Narayanganj. We also partner with vetted associated factories across Ashulia, Gazipur, and Narayanganj specializing in woven garments, sweaters, socks, and caps.
+                        <p>
+                            Production spans circular knitwear, woven garments, sweaters, caps, socks, home textiles, and jute handcrafted goods—covering fabric development, cutting, sewing, printing and embroidery, washing, AQL inspection, and shipment coordination.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dark-band">
+            <div class="editorial-wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+                <div>
+                    <div class="kicker">Explore More</div>
+                    <h2 style="margin:6px 0 4px;">See our products, export markets, or floor updates.</h2>
+                </div>
+                <div class="action-row">
+                    <a href="products.html" class="btn btn-gold">Products</a>
+                    <a href="companies.html" class="btn btn-ghost-dark">Companies</a>
+                    <a href="developments.html" class="btn btn-ghost-dark">New Development</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© <span id="year"></span> Safi-Ara Tex Sourcing. All rights reserved.</p>
+        <div class="footer-nav">
+            <a href="about.html">Our Story</a>
+            <a href="products.html">Products</a>
+            <a href="companies.html">Companies We Worked With</a>
+            <a href="sustainability.html">Sustainability</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

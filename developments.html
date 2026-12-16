@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Development — Safi-Ara Tex Sourcing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* Locked Font Pairing: Newsreader (serif headings/brand) + Instrument Sans (body/UI) */
+        body.safi-tab,
+        body.safi-tab p,
+        body.safi-tab li,
+        body.safi-tab span,
+        body.safi-tab div,
+        body.safi-tab button {
+            font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        body.safi-tab .brand-title,
+        body.safi-tab h1,
+        body.safi-tab h2,
+        body.safi-tab h3,
+        body.safi-tab h4 {
+            font-family: "Newsreader", Georgia, serif;
+        }
+        body.safi-tab .brand-tag,
+        body.safi-tab .kicker,
+        body.safi-tab .btn,
+        body.safi-tab .filter-btn,
+        body.safi-tab .nav-menu a {
+            font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Editorial filter spacing */
+        .dev-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Expanded media card grid & display area */
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 26px;
+            margin-top: 24px;
+        }
+
+        .dev-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .dev-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+            border-color: rgba(15, 23, 42, 0.2);
+        }
+
+        .dev-card-media {
+            position: relative;
+            height: 280px;
+            background: #0f172a;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dev-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .dev-card:hover .dev-card-media img {
+            transform: scale(1.02);
+        }
+
+        .dev-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(11, 18, 32, 0.86);
+            backdrop-filter: blur(4px);
+            color: var(--amber);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .dev-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 18, 32, 0.24);
+            transition: background 0.2s ease;
+        }
+
+        .dev-card:hover .dev-play-overlay {
+            background: rgba(11, 18, 32, 0.38);
+        }
+
+        .play-icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            font-size: 18px;
+            transition: transform 0.18s ease;
+        }
+
+        .dev-card:hover .play-icon-circle {
+            transform: scale(1.08);
+        }
+
+        .dev-card-body {
+            padding: 20px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .dev-card-meta {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dev-card-body h3 {
+            font-size: 20px;
+            margin: 0 0 8px;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .dev-card-body p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .dev-action-link {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--amber);
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Clean skeleton cards while loading */
+        .dev-skeleton-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .dev-skeleton-media {
+            height: 280px;
+            background: linear-gradient(90deg, #eef2f6 25%, #f8fafc 50%, #eef2f6 75%);
+            background-size: 200% 100%;
+            animation: devShimmer 1.4s infinite;
+        }
+
+        .dev-skeleton-body {
+            padding: 20px 22px;
+        }
+
+        .dev-skeleton-line {
+            height: 12px;
+            border-radius: 6px;
+            background: #eef2f6;
+            margin-bottom: 10px;
+        }
+
+        .dev-skeleton-line.title {
+            height: 20px;
+            width: 72%;
+        }
+
+        .dev-skeleton-line.short {
+            width: 40%;
+        }
+
+        @keyframes devShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .dev-empty-state {
+            grid-column: 1 / -1;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 36px 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Modal sizing so video/image isn't squashed or cut off by caption */
+        .dev-modal-dialog {
+            max-width: 840px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--white);
+            border-radius: var(--radius);
+        }
+
+        .dev-modal-media {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 320px;
+            max-height: 60vh;
+            background: #0b1220;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .dev-modal-media iframe,
+        .dev-modal-media video {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            border: 0;
+            display: block;
+        }
+
+        .dev-modal-body {
+            padding: 22px 26px 26px;
+            background: var(--white);
+        }
+    </style>
+</head>
+<body class="safi-tab">
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <img src="safiara.png" alt="Safi-Ara Tex Sourcing Logo" class="brand-logo" />
+            <div>
+                <span class="brand-title">Safi-Ara</span>
+                <span class="brand-tag">Sourcing &amp; Production</span>
+            </div>
+        </a>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="products.html">Products</a>
+            <a href="companies.html">Companies We Worked With</a>
+            <a href="developments.html" class="active">New Development</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="index.html#inquiry" class="nav-cta">Inquire</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="subpage-header">
+            <div class="kicker">Ongoing Work Log • Sister Concern of Sincere Group</div>
+            <h1>Floor updates, sampling &amp; production media.</h1>
+            <p>
+                Visual dispatches covering fabric trials, trim approvals, sewing line progress, and pre-shipment checks across active programs.
+            </p>
+        </div>
+
+        <section class="ivory-band">
+            <div class="section-intro">
+                <div>
+                    <div class="kicker">Active Media</div>
+                    <h2>Photos &amp; floor clips.</h2>
+                </div>
+                <p>Filter by media format or production stage, or click any item to open the preview.</p>
+            </div>
+
+            <div class="dev-toolbar" id="devFilterBar" role="tablist" aria-label="Filter development updates">
+                <button type="button" class="filter-btn active" data-filter="all">All Updates</button>
+                <button type="button" class="filter-btn" data-filter="photo">Photos</button>
+                <button type="button" class="filter-btn" data-filter="video">Videos</button>
+                <button type="button" class="filter-btn" data-filter="sampling">Sampling</button>
+                <button type="button" class="filter-btn" data-filter="production">Production</button>
+                <button type="button" class="filter-btn" data-filter="qc">Quality Check</button>
+            </div>
+
+            <div class="dev-grid" id="devGrid">
+                <div class="dev-skeleton-card">
+                    <div class="dev-skeleton-media"></div>
+                    <div class="dev-skeleton-body">
+                        <div class="dev-skeleton-line short"></div>
+                        <div class="dev-skeleton-line title"></div>
+                        <div class="dev-skeleton-line"></div>
+                    </div>
+                </div>
+                <div class="dev-skeleton-card">
+                    <div class="dev-skeleton-media"></div>
+                    <div class="dev-skeleton-body">
+                        <div class="dev-skeleton-line short"></div>
+                        <div class="dev-skeleton-line title"></div>
+                        <div class="dev-skeleton-line"></div>
+                    </div>
+                </div>
+                <div class="dev-skeleton-card">
+                    <div class="dev-skeleton-media"></div>
+                    <div class="dev-skeleton-body">
+                        <div class="dev-skeleton-line short"></div>
+                        <div class="dev-skeleton-line title"></div>
+                        <div class="dev-skeleton-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="dev-modal" id="devModal" aria-hidden="true">
+        <div class="dev-modal-backdrop" id="devModalBackdrop"></div>
+        <div class="dev-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="devModalTitle">
+            <button type="button" class="dev-modal-close" id="devModalClose" aria-label="Close preview">✕</button>
+            <div class="dev-modal-media" id="devModalMedia"></div>
+            <div class="dev-modal-body">
+                <div class="dev-modal-meta" id="devModalMeta"></div>
+                <h2 id="devModalTitle"></h2>
+                <p id="devModalCaption"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© <span id="year"></span> Safi-Ara Tex Sourcing — Sister Concern of Sincere Group. All rights reserved.</p>
+        <div class="footer-nav">
+            <a href="about.html">Our Story</a>
+            <a href="products.html">Products</a>
+            <a href="companies.html">Companies We Worked With</a>
+            <a href="sustainability.html">Sustainability</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safi-Ara Tex Sourcing — Apparel Sourcing &amp; Production</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <img src="safiara.png" alt="Safi-Ara Tex Sourcing logo" class="brand-logo">
+            <div>
+                <div class="brand-title">Safi-Ara</div>
+                <div class="brand-tag">Sourcing &amp; Production</div>
+            </div>
+        </a>
+
+        <button class="burger" id="burgerBtn" aria-label="Toggle menu">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="products.html">Products</a>
+            <a href="companies.html">Companies We Worked With</a>
+            <a href="developments.html">New Development</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="index.html#inquiry" class="nav-cta">Inquire</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="editorial-hero">
+            <div>
+                <div class="kicker">Safi-Ara Tex Sourcing • Sister Concern of Sincere Group</div>
+                <h1>Built from yarn to <em>shipment</em> with quiet discipline.</h1>
+                <p class="hero-lead">
+                    We partner with fashion brands, retailers, and importers across Europe and North America on fabric sourcing, sample room execution, production follow-up, and AQL quality assurance—backed by our in-house knit unit, Sincere Composite Ltd., and vetted partner mills.
+                </p>
+                <div class="action-row">
+                    <a href="products.html" class="btn btn-gold">Explore Products</a>
+                    <a href="companies.html" class="btn btn-ghost-dark">Companies We Worked With</a>
+                    <a href="developments.html" class="btn btn-ghost-dark">New Development</a>
+                </div>
+
+                <div class="key-figures">
+                    <div class="figure-cell">
+                        <strong>15+</strong>
+                        <span>Years in Trade</span>
+                    </div>
+                    <div class="figure-cell">
+                        <strong>12+</strong>
+                        <span>Export Markets</span>
+                    </div>
+                    <div class="figure-cell">
+                        <strong>10M+</strong>
+                        <span>Units Shipped</span>
+                    </div>
+                    <div class="figure-cell">
+                        <strong>AQL</strong>
+                        <span>Pre-Shipment QC</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="dossier" id="programSheetCard">
+                <div class="dossier-top">
+                    <div>
+                        <div class="kicker" style="margin-bottom: 2px;">Program Sheet</div>
+                        <strong id="psLotTitle">Lot #SA-418</strong>
+                    </div>
+                    <span class="emerald-pill" id="psStatusBadge">Sampling &amp; Bulk</span>
+                </div>
+
+                <form id="lotLookupForm" style="display:flex;gap:8px;margin:12px 0 6px;">
+                    <input
+                        type="text"
+                        id="lotInput"
+                        placeholder="Track Lot # (e.g. SA-418 or SA-425)"
+                        aria-label="Enter Lot Number"
+                        style="flex:1;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.25);color:inherit;font-size:0.85rem;"
+                    >
+                    <button
+                        type="submit"
+                        style="padding:8px 14px;border-radius:6px;border:none;background:#eab308;color:#0b1320;font-weight:600;font-size:0.82rem;cursor:pointer;"
+                    >
+                        Track
+                    </button>
+                </form>
+                <div id="psLookupMsg" style="font-size:0.76rem;opacity:0.8;margin-bottom:10px;min-height:14px;"></div>
+
+                <table class="spec-table">
+                    <tr>
+                        <td>Construction</td>
+                        <td id="psConstruction">Loopback Terry &amp; Fleece</td>
+                    </tr>
+                    <tr>
+                        <td>Fiber Spec</td>
+                        <td id="psFiberSpec">Combed Cotton / Blends</td>
+                    </tr>
+                    <tr>
+                        <td>Size Run</td>
+                        <td id="psSizeRun">XS – XXL (Custom Ratio)</td>
+                    </tr>
+                    <tr>
+                        <td>Origin</td>
+                        <td id="psOrigin">Dhaka, Bangladesh</td>
+                    </tr>
+                </table>
+
+                <div class="stage-list">
+                    <div class="stage-step complete" data-stage="Sourcing">✓ Sourcing</div>
+                    <div class="stage-step complete" data-stage="ProtoFit">✓ Proto / Fit</div>
+                    <div class="stage-step complete" data-stage="LabDip">✓ Lab Dip</div>
+                    <div class="stage-step" data-stage="BulkCut">Bulk Cut</div>
+                    <div class="stage-step" data-stage="Sewing">Sewing</div>
+                    <div class="stage-step" data-stage="Inspection">Inspection</div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="ivory-band">
+            <div class="section-intro">
+                <div>
+                    <div class="kicker">How We Work</div>
+                    <h2>Core Capabilities</h2>
+                </div>
+                <p>Practical oversight from initial fabric swatch and tech pack through final carton packing.</p>
+            </div>
+
+            <div class="cols-3">
+                <article class="surface-card">
+                    <div class="kicker">01 • Merchandising</div>
+                    <h3>Fabric &amp; Trim Sourcing</h3>
+                    <p>Developing circular knit, woven, sweater, and fleece fabrics matched to GSM targets, handfeel requirements, and seasonal costing.</p>
+                </article>
+                <article class="surface-card">
+                    <div class="kicker">02 • Sampling</div>
+                    <h3>Fit &amp; Pre-Production Samples</h3>
+                    <p>Coordinating lab dips, proto fittings, size sets, and wash/finish approvals with clear spec tracking.</p>
+                </article>
+                <article class="surface-card">
+                    <div class="kicker">03 • Quality Assurance</div>
+                    <h3>Production &amp; AQL Checks</h3>
+                    <p>Monitoring cutting, sewing, finishing, and pre-shipment inspections so orders ship on schedule.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="white-band" id="inquiry">
+            <div class="section-intro">
+                <div>
+                    <div class="kicker">Direct Inquiry</div>
+                    <h2>Start a Sourcing Brief</h2>
+                </div>
+                <p>Share your target categories, GSM or fabric specs, order quantities, and delivery window.</p>
+            </div>
+
+            <div class="contact-split">
+                <div>
+                    <div class="surface-card">
+                        <div class="kicker">Safi-Ara Tex Sourcing • Sincere Group</div>
+                        <h3>Sourcing &amp; Production Desk</h3>
+                        <p>
+                            Supporting international buyers with structured apparel development and production coordination from Dhaka, Bangladesh.
+                        </p>
+                        <p style="margin-top:12px;font-size:0.9rem;line-height:1.6;">
+                            <strong>Office:</strong> Sincere Group, 45 Gulshan Avenue (Navana Tower), Level #12, Gulshan-1, Dhaka-1212<br>
+                            <strong>Direct Email:</strong>
+                            <a href="mailto:arzu@safiaratex.com" style="color:inherit;text-decoration:underline;">arzu@safiaratex.com</a>
+                            <button
+                                type="button"
+                                onclick="navigator.clipboard.writeText('arzu@safiaratex.com'); this.textContent='Copied'; setTimeout(() => this.textContent='Copy', 1800);"
+                                style="margin-left:6px;padding:2px 8px;font-size:0.75rem;border:1px solid rgba(15,23,42,0.2);border-radius:4px;background:#f8fafc;color:#0f172a;cursor:pointer;"
+                            >
+                                Copy
+                            </button>
+                        </p>
+                        <div class="compliance-strip">
+                            <span class="standard-chip">Knit &amp; Fleece</span>
+                            <span class="standard-chip">Woven &amp; Sweaters</span>
+                            <span class="standard-chip">AQL Inspection</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="inquiryForm" class="surface-card">
+                    <div class="two-col">
+                        <div class="input-group">
+                            <label for="buyerName">Your Name</label>
+                            <input type="text" id="buyerName" name="buyerName" placeholder="Full name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="buyerCompany">Company / Brand</label>
+                            <input type="text" id="buyerCompany" name="buyerCompany" placeholder="Company name" required>
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="input-group">
+                            <label for="buyerEmail">Work Email</label>
+                            <input type="email" id="buyerEmail" name="buyerEmail" placeholder="name@company.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="category">Product Category</label>
+                            <select id="category" name="category">
+                                <option value="Circular Knitwear & Fleece">Circular Knitwear &amp; Fleece</option>
+                                <option value="Woven Garments & Outerwear">Woven Garments &amp; Outerwear</option>
+                                <option value="Sweaters & Knit Tops">Sweaters &amp; Knit Tops</option>
+                                <option value="Caps, Socks & Accessories">Caps, Socks &amp; Accessories</option>
+                                <option value="Home Textiles & Jute Goods">Home Textiles &amp; Jute Goods</option>
+                                <option value="Custom Development">Custom Development</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="briefNotes">Specs, Quantities &amp; Target Timeline</label>
+                        <textarea id="briefNotes" name="briefNotes" placeholder="Share garment styles, GSM/fabric notes, estimated order quantity, or target shipment month..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-navy">Submit Inquiry</button>
+                    <div class="notice-box" id="inquiryNotice"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>© <span id="year"></span> Safi-Ara Tex Sourcing — Sister Concern of Sincere Group</div>
+        <div class="footer-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="products.html">Products</a>
+            <a href="companies.html">Companies We Worked With</a>
+            <a href="developments.html">New Development</a>
+            <a href="sustainability.html">Sustainability</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            // Paste your deployed Google Apps Script Web App URL here:
+            const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzj71xgtAaWRXHmvA7yCKwr9NUKqIm0uUqPu7YAC7bD4S62Me1dY6wSPSekUAv7EkGZ5Q/exec";
+
+            const stageLabels = {
+                Sourcing: "Sourcing",
+                ProtoFit: "Proto / Fit",
+                LabDip: "Lab Dip",
+                BulkCut: "Bulk Cut",
+                Sewing: "Sewing",
+                Inspection: "Inspection"
+            };
+
+            const lookupForm = document.getElementById("lotLookupForm");
+            const lotInput = document.getElementById("lotInput");
+            const lookupMsg = document.getElementById("psLookupMsg");
+
+            function isDone(val) {
+                return val === true || String(val).trim().toUpperCase() === "TRUE";
+            }
+
+            function renderLot(lot) {
+                document.getElementById("psLotTitle").textContent = "Lot #" + lot.LotID;
+                document.getElementById("psStatusBadge").textContent = lot.StatusBadge || "ACTIVE";
+                document.getElementById("psConstruction").textContent = lot.Construction || "—";
+                document.getElementById("psFiberSpec").textContent = lot.FiberSpec || "—";
+                document.getElementById("psSizeRun").textContent = lot.SizeRun || "—";
+                document.getElementById("psOrigin").textContent = lot.Origin || "—";
+
+                document.querySelectorAll("#programSheetCard .stage-step").forEach((step) => {
+                    const key = step.getAttribute("data-stage");
+                    const completed = isDone(lot[key]);
+                    step.classList.toggle("complete", completed);
+                    step.textContent = (completed ? "✓ " : "") + stageLabels[key];
+                });
+            }
+
+            async function fetchLot(lotId) {
+                if (!SHEET_API_URL || SHEET_API_URL.includes("PASTE_YOUR")) {
+                    lookupMsg.textContent = "Showing default preview (set SHEET_API_URL for live sheet data).";
+                    return;
+                }
+
+                lookupMsg.textContent = "Fetching live status...";
+                try {
+                    const url = lotId
+                        ? `${SHEET_API_URL}?lot=${encodeURIComponent(lotId)}`
+                        : SHEET_API_URL;
+                    const res = await fetch(url);
+                    const data = await res.json();
+
+                    if (data.found && data.lot) {
+                        renderLot(data.lot);
+                        lookupMsg.textContent = `Live status loaded for Lot #${data.lot.LotID}`;
+                    } else {
+                        lookupMsg.textContent = `No record found for "${lotId}".`;
+                    }
+                } catch (err) {
+                    lookupMsg.textContent = "Could not reach tracking sheet.";
+                }
+            }
+
+            if (lookupForm) {
+                lookupForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const val = lotInput.value.trim();
+                    if (val) fetchLot(val);
+                });
+            }
+
+            fetchLot("");
+        })();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
